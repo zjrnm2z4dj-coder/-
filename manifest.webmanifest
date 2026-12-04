@@ -1,0 +1,26 @@
+{
+  "name": "마음을 파는 청년 · 순수익 계산기",
+  "short_name": "토스 순수익",
+  "description": "토스쇼핑 순수익 · 순마진 계산기 (수수료·광고비·부가세·취소 제외)",
+  "lang": "ko",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF8F4",
+  "theme_color": "#1B5E3A",
+  "icons": [
+    {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
