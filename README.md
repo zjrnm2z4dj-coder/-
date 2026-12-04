@@ -20,3 +20,7 @@
 ## 구성 파일
 - `index.html` — 계산기 본체
 - `manifest.webmanifest`, `icon-180.png`, `icon-512.png` — 홈 화면 앱 정보·아이콘
+
+## 배포
+- GitHub Pages 주소: https://zjrnm2z4dj-coder.github.io/-/
+- Pages는 **`gh-pages` 브랜치**에서 배포됩니다. `data.json`이나 `index.html`을 고친 뒤 `gh-pages` 브랜치에 push하면 1~2분 뒤 반영되고, 앱에서 **최신 데이터 새로고침**을 누르면 새 값이 내려옵니다. (`main`은 같은 내용의 보관용 브랜치입니다.)
