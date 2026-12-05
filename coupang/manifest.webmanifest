@@ -1,0 +1,26 @@
+{
+  "name": "쿠팡 순수익",
+  "short_name": "쿠팡 순수익",
+  "description": "쿠팡 스토어 순수익 · 순마진 계산기 (수수료 12% 고정 · 광고비 부가세 10% 포함 · 택배비 원가 포함)",
+  "lang": "ko",
+  "start_url": "/-/coupang/",
+  "scope": "/-/coupang/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF8F4",
+  "theme_color": "#1B5E3A",
+  "icons": [
+    {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
