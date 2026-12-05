@@ -811,8 +811,9 @@
 
   // 서버 값 + (사용자 수정값 − 수정 당시 서버값) 병합
   function mergeDay(server, local, base) {
-    if (!server) return local ? clone(local) : null; // 사용자가 추가한 날짜
-    const out = clone(server);
+    const target = server || base; // 서버에서 사라진 날짜라도 수정 전 스냅샷 위에 복원한다
+    if (!target) return local ? clone(local) : null; // 사용자가 추가한 날짜
+    const out = clone(target);
     if (!local || !base) return out; // 수정 이력 없음 → 최신 서버 값 그대로
 
     if (num(local.adSpend) !== num(base.adSpend)) out.adSpend = Math.max(0, num(local.adSpend));
@@ -829,7 +830,9 @@
       }
       const bi = byKey(base.items, li.key);
       if (!bi) return; // 사용자가 추가한 품목이 서버에도 생긴 경우 → 서버 값 유지
+      // 사용자가 실제로 고쳐 저장한 칸만 덮어쓴다 (저장된 diff 에는 바뀐 칸만 들어 있다)
       ["name", "price", "qty", "cancel"].forEach((f) => {
+        if (!Object.prototype.hasOwnProperty.call(li, f)) return;
         if (JSON.stringify(li[f]) !== JSON.stringify(bi[f])) si[f] = li[f];
       });
     });
