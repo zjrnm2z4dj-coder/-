@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>쿠팡 순수익 계산기</title>
+<meta name="description" content="쿠팡 스토어 순수익 계산기 (수수료 12% 고정 · 광고비 부가세 10% 포함 · 택배비 원가 포함)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="쿠팡 순수익">
+<meta name="theme-color" content="#1B5E3A">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root {
+    --bg: #FAF8F4;
+    --surface: #FFFFFF;
+    --surface-sub: #F3EFE6;
+    --border: #E5DFD3;
+    --text: #1B1A17;
+    --text-muted: #6E6A61;
+    --green: #1B5E3A;
+    --green-soft: #E8F3EC;
+    --red: #C8432B;
+    --red-soft: #FDECE8;
+    --amber: #B45309;
+    --amber-soft: #FEF3C7;
+    --shadow: 0 2px 10px rgba(27, 26, 23, 0.05);
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141412;
+      --surface: #1E1E1B;
+      --surface-sub: #272622;
+      --border: #34322C;
+      --text: #F2EFE9;
+      --text-muted: #A39E93;
+      --green: #4ADE80;
+      --green-soft: rgba(74, 222, 128, 0.13);
+      --red: #FB7185;
+      --red-soft: rgba(251, 113, 133, 0.13);
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .wrap {
+    max-width: 940px;
+    margin: 0 auto;
+    padding: calc(14px + env(safe-area-inset-top)) 16px calc(36px + env(safe-area-inset-bottom));
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--green);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  @media (prefers-color-scheme: dark) {
+    .brand-badge { color: #0D1F14; }
+  }
+  .brand h1 {
+    margin: 0;
+    font-family: "Do Hyeon", Pretendard, sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .view-tabs {
+    display: inline-flex;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .view-tab {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .view-tab.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+
+  .date-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: 4px;
+    margin-bottom: 12px;
+    min-width: 0;
+  }
+  .date-chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .date-chip.active {
+    background: var(--green);
+    color: #fff;
+    border-color: var(--green);
+  }
+  @media (prefers-color-scheme: dark) {
+    .date-chip.active { color: #0D1F14; }
+  }
+  .date-chip.add {
+    background: var(--surface-sub);
+    color: var(--text-muted);
+  }
+
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .hero-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .hero-profit {
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 4px 0 0;
+    color: var(--green);
+    font-variant-numeric: tabular-nums;
+  }
+  .hero-profit.loss { color: var(--red); }
+  .hero-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .pill.green { background: var(--green-soft); color: var(--green); }
+  .pill.red { background: var(--red-soft); color: var(--red); }
+  .pill.neutral { background: var(--surface-sub); color: var(--text); }
+  .pill.amber { background: var(--amber-soft); color: var(--amber); }
+
+  .warn-banner {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--amber-soft);
+    color: var(--amber);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .warn-banner.info {
+    background: var(--green-soft);
+    color: var(--green);
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  @media (min-width: 720px) {
+    .grid-2 { grid-template-columns: 1.1fr 0.9fr; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .card-title {
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .ledger-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    padding: 7px 0;
+    font-size: 13.5px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .ledger-row:last-child { border-bottom: none; }
+  .ledger-row.total {
+    border-top: 1.5px solid var(--text);
+    border-bottom: none;
+    margin-top: 6px;
+    padding-top: 10px;
+    font-weight: 800;
+    font-size: 15px;
+  }
+  .mono {
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .deduct { color: var(--red); }
+  .plus { color: var(--green); }
+
+  .settings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .field label {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .input-wrap {
+    display: flex;
+    align-items: center;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 0 10px;
+    height: 38px;
+  }
+  .input-wrap input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: right;
+    outline: none;
+  }
+  .input-wrap input:disabled { color: var(--text-muted); }
+  .input-wrap.readonly input { color: var(--text-muted); }
+  .input-wrap span.unit {
+    margin-left: 5px;
+    font-size: 12px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+  .ad-vat-note {
+    grid-column: 1 / -1;
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    padding-top: 2px;
+  }
+  .settings-note {
+    grid-column: 1 / -1;
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    padding-top: 6px;
+    border-top: 1px dashed var(--border);
+  }
+
+  .items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .item-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+  .item-card.missing-cost {
+    border-color: var(--amber);
+  }
+  .item-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .item-name {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .item-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .item-net {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .item-net-val {
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--green);
+  }
+  .item-net-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .item-inputs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  @media (min-width: 560px) {
+    .item-inputs { grid-template-columns: repeat(4, 1fr); }
+  }
+  .item-unit-info {
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .empty-card {
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 26px 18px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .empty-hint {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    padding: 6px 2px 10px;
+  }
+
+  /* Overview tab styles */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (min-width: 640px) {
+    .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  .kpi-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+  .kpi-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .kpi-val {
+    margin-top: 6px;
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-size: 20px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-sub {
+    margin-top: 3px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+
+  .chart-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .chart-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .chart-row-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .bar-track {
+    height: 12px;
+    background: var(--surface-sub);
+    border-radius: 999px;
+    overflow: hidden;
+    position: relative;
+  }
+  .bar-rev {
+    height: 100%;
+    background: rgba(110, 106, 97, 0.28);
+    border-radius: 999px;
+    position: relative;
+  }
+  .bar-profit {
+    height: 100%;
+    background: var(--green);
+    border-radius: 999px;
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+  .bar-profit.loss { background: var(--red); }
+
+  .day-summary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .day-row-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .day-row-card:hover { border-color: var(--green); }
+  .day-row-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .day-row-date {
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .day-row-profit {
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-size: 17px;
+    font-weight: 800;
+  }
+  .day-row-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px 12px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+  @media (min-width: 560px) {
+    .day-row-metrics { grid-template-columns: repeat(4, 1fr); }
+  }
+  .day-row-metrics strong {
+    color: var(--text);
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-weight: 700;
+  }
+
+  .footer-actions {
+    margin-top: 16px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .data-status {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+    width: 100%;
+    text-align: center;
+    line-height: 1.4;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 11px 16px;
+    border-radius: 11px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn.primary {
+    background: var(--green);
+    color: #fff;
+    border-color: var(--green);
+    flex: 1;
+    min-width: 200px;
+  }
+  .btn.primary:disabled { opacity: 0.6; cursor: default; }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary { color: #0D1F14; }
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 50;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+  }
+  .modal h3 { margin: 0 0 12px; font-size: 16px; }
+  .modal .field { margin-bottom: 10px; }
+  .modal .input-wrap input { text-align: left; font-family: inherit; }
+  .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="brand-badge">쿠</div>
+      <div>
+        <h1>쿠팡 순수익 계산기</h1>
+        <p>수수료 12% 고정 · 광고비 부가세 10% 포함 · 택배비 원가 포함</p>
+      </div>
+    </div>
+    <div class="view-tabs">
+      <button type="button" class="view-tab active" id="tabDaily">일별 정산</button>
+      <button type="button" class="view-tab" id="tabOverview">전체 일별 기록</button>
+    </div>
+  </header>
+
+  <div id="dailyView">
+    <div class="date-bar" id="dateBar"></div>
+
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="hero-label" id="heroDateLabel">최종 순수익</div>
+          <div class="hero-profit mono" id="heroProfit">0원</div>
+        </div>
+        <div class="hero-pills">
+          <span class="pill green" id="pillMargin">순마진 0.0%</span>
+          <span class="pill neutral" id="pillQty">실판매 0개</span>
+          <span class="pill red" id="pillCancel">취소·반품 0개 제외</span>
+        </div>
+      </div>
+      <div class="warn-banner" id="warnBanner" style="display:none;"></div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2 class="card-title">
+          <span>정산 요약</span>
+          <span class="mono" style="font-size:12px;color:var(--text-muted);" id="avgPerUnit"></span>
+        </h2>
+        <div id="ledgerRows"></div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">수수료 · 광고비</h2>
+        <div class="settings-grid">
+          <div class="field">
+            <label>판매 수수료 (고정)</label>
+            <div class="input-wrap readonly">
+              <input type="text" id="inpFee" value="12" readonly tabindex="-1">
+              <span class="unit">%</span>
+            </div>
+          </div>
+          <div class="field">
+            <label>광고비 부가세 (고정)</label>
+            <div class="input-wrap readonly">
+              <input type="text" id="inpAdVat" value="10" readonly tabindex="-1">
+              <span class="unit">%</span>
+            </div>
+          </div>
+          <div class="field" style="grid-column: 1 / -1;">
+            <label>집행 광고비 (공급가)</label>
+            <div class="input-wrap">
+              <input type="number" step="1" id="inpAdSpend" inputmode="numeric" placeholder="0">
+              <span class="unit">원</span>
+            </div>
+          </div>
+          <div class="ad-vat-note">
+            <span>부가세 포함 총 광고비</span>
+            <strong class="mono deduct" id="totalAdWithVat">0원</strong>
+          </div>
+          <div class="settings-note">
+            원가는 <strong>택배비 포함</strong> 금액으로 넣어 주세요. 일반·광고 판매 모두 수수료 12%가 똑같이 적용돼요.
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section>
+      <div class="card-title" style="margin: 4px 2px 10px;">
+        <span>품목별 정산 (판매가 · 원가 수정 가능)</span>
+        <button class="date-chip add" id="btnAddItem" type="button">+ 품목 추가</button>
+      </div>
+      <div class="items-list" id="itemsList"></div>
+    </section>
+  </div>
+
+  <div id="overviewView" style="display:none;">
+    <div class="kpi-grid" id="overviewKpis"></div>
+
+    <section class="card" style="margin-bottom: 14px;">
+      <h2 class="card-title">
+        <span>날짜별 매출 · 순수익 추이</span>
+        <span style="font-size:11.5px;color:var(--text-muted);font-weight:500;">회색: 실매출 · 초록: 순수익</span>
+      </h2>
+      <div class="chart-bars" id="overviewChart"></div>
+    </section>
+
+    <section>
+      <div class="card-title" style="margin: 4px 2px 10px;">
+        <span>날짜별 정산 기록 (눌러서 상세 보기)</span>
+      </div>
+      <div class="day-summary-list" id="overviewList"></div>
+    </section>
+  </div>
+
+  <div class="footer-actions">
+    <button class="btn primary" type="button" id="btnRefresh">최신 데이터 새로고침</button>
+    <div class="data-status" id="dataStatus">데이터를 불러오는 중…</div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <h3 id="modalTitle">새 날짜 추가</h3>
+    <div id="modalBody"></div>
+    <div class="modal-actions">
+      <button class="btn" type="button" id="modalCancel">취소</button>
+      <button class="btn primary" type="button" id="modalSave" style="flex:0;min-width:80px;">추가</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  // ── 쿠팡 정산 기준 (유저 확정) ────────────────────────────────
+  //  · 판매 수수료: 일반·광고 구분 없이 12% 고정
+  //  · 택배비: 원가에 포함 (건당 별도 차감 없음)
+  //  · 광고비: 집행 광고비(공급가) + 부가세 10%
+  //  · 판매 수량: 취소·반품 제외 실판매 기준 (수량 칸에 실판매만 입력)
+  const FEE_RATE = 12;
+  const AD_VAT_RATE = 10;
+
+  const FALLBACK_DAYS = {};   // 내장 데이터 없음 — data.json 이 채운다
+  const FALLBACK_COSTS = {};  // 내장 원가 없음
+
+  // ── 데이터 계층 ────────────────────────────────────────────────
+  // 서버(data.json)에 일별 데이터를 두고, 폰에서 손댄 값(cost_*, day_*)만
+  // localStorage에 남겨 서로 병합한다. 서버가 바뀌면 새로 받은 값이 우선하고,
+  // 사용자가 직접 고친 칸만 사용자 값이 이긴다.
+  const DAY_PREFIX = "day_";
+  const BASE_PREFIX = "daybase_"; // 사용자가 그 날짜를 고칠 때의 서버 원본 스냅샷
+
+  let serverDays = {};            // date -> day
+  let serverCosts = {};           // date와 무관한 품목 원가표
+  let serverUpdatedAt = null;
+  let serverSource = "none";      // "server" | "none"
+
+  function readLocalJSON(k) {
+    try {
+      const raw = localStorage.getItem(k);
+      if (raw === null) return null;
+      const v = JSON.parse(raw);
+      return v && typeof v === "object" ? v : null;
+    } catch { return null; }
+  }
+
+  function clone(v) { return JSON.parse(JSON.stringify(v)); }
+
+  function num(v) {
+    const n = Number(v);
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  function normalizeDay(raw, dateHint) {
+    if (!raw || typeof raw !== "object") return null;
+    const date = String(raw.date || dateHint || "").slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+    const items = (Array.isArray(raw.items) ? raw.items : [])
+      .filter((it) => it && it.key)
+      .map((it) => ({
+        key: String(it.key),
+        name: String(it.name || it.key),
+        price: Math.max(0, num(it.price)),
+        qty: Math.max(0, num(it.qty)),
+        cancel: Math.max(0, num(it.cancel)),
+      }));
+    return { date, adSpend: Math.max(0, num(raw.adSpend)), items };
+  }
+
+  function serverSnapshot(dateStr) {
+    return serverDays[dateStr] ? clone(serverDays[dateStr]) : null;
+  }
+
+  const byKey = (arr, key) => (arr || []).find((it) => it && it.key === key);
+
+  // 서버 값 + (사용자 수정값 − 수정 당시 서버값) 병합
+  function mergeDay(server, local, base) {
+    if (!server) return local ? clone(local) : null; // 사용자가 추가한 날짜
+    const out = clone(server);
+    if (!local || !base) return out; // 수정 이력 없음 → 최신 서버 값 그대로
+
+    if (num(local.adSpend) !== num(base.adSpend)) out.adSpend = Math.max(0, num(local.adSpend));
+
+    (local.items || []).forEach((li) => {
+      if (!li || !li.key) return;
+      const si = byKey(out.items, li.key);
+      if (!si) {
+        out.items.push({
+          key: li.key, name: li.name || li.key,
+          price: Math.max(0, num(li.price)), qty: Math.max(0, num(li.qty)), cancel: Math.max(0, num(li.cancel)),
+        });
+        return;
+      }
+      const bi = byKey(base.items, li.key);
+      if (!bi) return; // 사용자가 추가한 품목이 서버에도 생긴 경우 → 서버 값 유지
+      ["name", "price", "qty", "cancel"].forEach((f) => {
+        if (JSON.stringify(li[f]) !== JSON.stringify(bi[f])) si[f] = li[f];
+      });
+    });
+    return out;
+  }
+
+  function buildDays() {
+    const out = {};
+    Object.keys(serverDays).forEach((d) => { out[d] = clone(serverDays[d]); });
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || !k.startsWith(DAY_PREFIX)) continue;
+      const d = k.slice(DAY_PREFIX.length);
+      const local = readLocalJSON(k);
+      if (!local || !Array.isArray(local.items)) continue;
+      const merged = mergeDay(serverDays[d], local, readLocalJSON(BASE_PREFIX + d));
+      if (merged) out[d] = merged;
+    }
+    return out;
+  }
+
+  function saveDay(dateStr, data) {
+    const next = clone(data);
+    const base = serverSnapshot(dateStr);
+    const prevBase = readLocalJSON(BASE_PREFIX + dateStr);
+
+    if (base && base.items && next.items) {
+      // 서버와 같은 값만 남기고, 실제로 다른 칸만 저장해서 서버 갱신과 충돌하지 않게 한다.
+      const diff = { adSpend: next.adSpend, items: [] };
+      next.items.forEach((it) => {
+        const si = byKey(base.items, it.key);
+        if (!si) { diff.items.push(clone(it)); return; }
+        const kept = { key: it.key };
+        let changed = false;
+        ["name", "price", "qty", "cancel"].forEach((f) => {
+          if (JSON.stringify(it[f]) !== JSON.stringify(si[f])) { kept[f] = it[f]; changed = true; }
+        });
+        if (changed) diff.items.push(kept);
+      });
+      const adSpendChanged = num(next.adSpend) !== num(base.adSpend);
+      if (!adSpendChanged && diff.items.length === 0) {
+        localStorage.removeItem(DAY_PREFIX + dateStr);
+        localStorage.removeItem(BASE_PREFIX + dateStr);
+        return;
+      }
+      localStorage.setItem(DAY_PREFIX + dateStr, JSON.stringify(diff));
+      localStorage.setItem(BASE_PREFIX + dateStr, JSON.stringify(prevBase ? clone(prevBase) : clone(base)));
+      return;
+    }
+
+    localStorage.setItem(DAY_PREFIX + dateStr, JSON.stringify(next));
+    if (base) localStorage.setItem(BASE_PREFIX + dateStr, JSON.stringify(base));
+    else localStorage.removeItem(BASE_PREFIX + dateStr);
+  }
+
+  function loadCost(key) {
+    const raw = localStorage.getItem("cost_" + key);
+    if (raw !== null && raw !== "") {
+      const n = Number(raw);
+      if (Number.isFinite(n)) return n;
+    }
+    if (Object.prototype.hasOwnProperty.call(serverCosts, key)) return num(serverCosts[key]);
+    if (Object.prototype.hasOwnProperty.call(FALLBACK_COSTS, key)) return FALLBACK_COSTS[key];
+    return null;
+  }
+
+  function saveCost(key, val) {
+    if (val === null || val === "") localStorage.removeItem("cost_" + key);
+    else localStorage.setItem("cost_" + key, String(Number(val)));
+  }
+
+  async function fetchServerData() {
+    const res = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const json = await res.json();
+
+    const map = {};
+    let list = null;
+    if (Array.isArray(json)) list = json;
+    else if (json && Array.isArray(json.days)) list = json.days;
+    else if (json && json.days && typeof json.days === "object") {
+      list = Object.keys(json.days).map((k) => ({ ...json.days[k], date: json.days[k].date || k }));
+    }
+    if (!list) throw new Error("data.json 형식 오류");
+
+    list.forEach((d) => {
+      const n = normalizeDay(d);
+      if (n) map[n.date] = n;
+    });
+
+    serverDays = map;
+    serverCosts = (json && json.costs && typeof json.costs === "object") ? json.costs : {};
+    serverUpdatedAt = (json && (json.updatedAt || json.generated_at)) || null;
+    serverSource = "server";
+  }
+
+  function fmtStamp(iso) {
+    if (!iso) return "";
+    const m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/);
+    return m ? `${m[2]}/${m[3]} ${m[4]}:${m[5]}` : String(iso);
+  }
+
+  function setDataStatus(text) {
+    const el = document.getElementById("dataStatus");
+    if (el) el.textContent = text;
+  }
+
+  // ── 상태 ──────────────────────────────────────────────────────
+  let days = {};
+  let sortedDates = [];
+  let currentDate = sessionStorage.getItem("selected_date") || null;
+  let activeTab = sessionStorage.getItem("active_tab") === "overview" ? "overview" : "daily";
+
+  const fmt = (n) => Math.round(n).toLocaleString("ko-KR");
+  const fmtSigned = (n) => (n < 0 ? "-" + fmt(Math.abs(n)) : fmt(n));
+
+  function todayStr() {
+    const d = new Date();
+    const p = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  }
+
+  function dayOf(dateStr) { return (dateStr && days[dateStr]) || null; }
+
+  function currentDay() { return dayOf(currentDate); }
+
+  function calcDaySummary(day) {
+    let totalRev = 0, totalCost = 0, totalQty = 0, totalCancel = 0, missingCostCount = 0;
+    const items = day && Array.isArray(day.items) ? day.items : [];
+
+    items.forEach((item) => {
+      const cost = loadCost(item.key);
+      const qty = num(item.qty);
+      const price = num(item.price);
+
+      totalQty += qty;
+      totalCancel += num(item.cancel);
+      totalRev += qty * price;
+      if (cost === null) {
+        if (qty > 0) missingCostCount++;
+      } else {
+        totalCost += qty * cost;
+      }
+    });
+
+    const adSpend = day ? num(day.adSpend) : 0;
+    const adVat = Math.round(adSpend * (AD_VAT_RATE / 100));
+    const totalAd = adSpend + adVat;
+    const fee = Math.round(totalRev * (FEE_RATE / 100));
+    const netProfit = totalRev - totalCost - fee - totalAd;
+    const netMargin = totalRev > 0 ? (netProfit / totalRev) * 100 : 0;
+
+    return { totalRev, totalCost, fee, adSpend, adVat, totalAd, totalQty, totalCancel, missingCostCount, netProfit, netMargin };
+  }
+
+  function setTab(tab) {
+    activeTab = tab;
+    sessionStorage.setItem("active_tab", tab);
+    document.getElementById("tabDaily").classList.toggle("active", tab === "daily");
+    document.getElementById("tabOverview").classList.toggle("active", tab === "overview");
+    document.getElementById("dailyView").style.display = tab === "daily" ? "block" : "none";
+    document.getElementById("overviewView").style.display = tab === "overview" ? "block" : "none";
+    if (tab === "overview") renderOverview();
+  }
+
+  document.getElementById("tabDaily").onclick = () => setTab("daily");
+  document.getElementById("tabOverview").onclick = () => setTab("overview");
+
+  function selectDate(d) {
+    currentDate = d;
+    sessionStorage.setItem("selected_date", d);
+    renderAll();
+  }
+
+  function renderDateBar() {
+    sortedDates = Object.keys(days).sort((a, b) => b.localeCompare(a));
+    const bar = document.getElementById("dateBar");
+    bar.innerHTML = "";
+    sortedDates.forEach((d, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "date-chip" + (d === currentDate ? " active" : "");
+      btn.textContent = d.slice(5).replace("-", "/") + (idx === 0 ? " (최신)" : "");
+      btn.onclick = () => selectDate(d);
+      bar.appendChild(btn);
+    });
+    const addBtn = document.createElement("button");
+    addBtn.type = "button";
+    addBtn.className = "date-chip add";
+    addBtn.textContent = "+ 날짜";
+    addBtn.onclick = openAddDateModal;
+    bar.appendChild(addBtn);
+  }
+
+  function renderSettings() {
+    const day = currentDay();
+    const inp = document.getElementById("inpAdSpend");
+    inp.value = day ? (day.adSpend || 0) : 0;
+    inp.disabled = !day;
+    inp.placeholder = day ? "0" : "날짜를 먼저 추가하세요";
+  }
+
+  function computeAndRenderTotals() {
+    const day = currentDay();
+    const s = calcDaySummary(day);
+
+    document.getElementById("heroDateLabel").textContent = day ? `${currentDate} 최종 순수익` : "기록된 날짜가 없어요";
+    const heroProfitEl = document.getElementById("heroProfit");
+    heroProfitEl.textContent = `${fmtSigned(s.netProfit)}원`;
+    heroProfitEl.classList.toggle("loss", s.netProfit < 0);
+
+    const marginPill = document.getElementById("pillMargin");
+    marginPill.textContent = `순마진 ${s.netMargin.toFixed(1)}%`;
+    marginPill.className = "pill " + (s.netProfit >= 0 ? "green" : "red");
+
+    document.getElementById("pillQty").textContent = `실판매 ${fmt(s.totalQty)}개`;
+    document.getElementById("pillCancel").textContent = `취소·반품 ${fmt(s.totalCancel)}개 제외`;
+    document.getElementById("totalAdWithVat").textContent = `-${fmt(s.totalAd)}원`;
+
+    const warn = document.getElementById("warnBanner");
+    if (!day) {
+      warn.style.display = "block";
+      warn.className = "warn-banner info";
+      warn.textContent = "아직 쿠팡 판매 기록이 없어요. 아래 '+ 날짜'로 직접 추가하거나, 쿠팡 윙 데이터가 올라오면 '최신 데이터 새로고침'을 눌러 바로 받아올 수 있어요.";
+    } else if (s.missingCostCount > 0) {
+      warn.style.display = "block";
+      warn.className = "warn-banner";
+      warn.textContent = `원가 미입력 품목이 ${s.missingCostCount}개 있어 원가 0원으로 계산 중이에요. 아래 품목 카드에 원가(택배비 포함)를 넣으면 바로 반영돼요.`;
+    } else {
+      warn.style.display = "none";
+    }
+
+    const avgProfit = s.totalQty > 0 ? Math.round(s.netProfit / s.totalQty) : 0;
+    document.getElementById("avgPerUnit").textContent = s.totalQty > 0 ? `개당 평균 ${fmtSigned(avgProfit)}원` : "";
+
+    document.getElementById("ledgerRows").innerHTML = `
+      <div class="ledger-row"><span>실판매 매출 (취소·반품 제외)</span><span class="mono plus">+${fmt(s.totalRev)}원</span></div>
+      <div class="ledger-row"><span>상품 원가 합계 (택배비 포함)</span><span class="mono deduct">-${fmt(s.totalCost)}원</span></div>
+      <div class="ledger-row"><span>판매 수수료 (${FEE_RATE}%)</span><span class="mono deduct">-${fmt(s.fee)}원</span></div>
+      <div class="ledger-row"><span>집행 광고비 (공급가)</span><span class="mono deduct">-${fmt(s.adSpend)}원</span></div>
+      <div class="ledger-row"><span>광고비 부가세 (${AD_VAT_RATE}%)</span><span class="mono deduct">-${fmt(s.adVat)}원</span></div>
+      <div class="ledger-row total"><span>최종 순수익 (${s.netMargin.toFixed(1)}%)</span><span class="mono ${s.netProfit >= 0 ? 'plus' : 'deduct'}">${fmtSigned(s.netProfit)}원</span></div>
+    `;
+  }
+
+  function renderItems() {
+    const day = currentDay();
+    const list = document.getElementById("itemsList");
+    list.innerHTML = "";
+
+    if (!day || day.items.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty-card";
+      empty.innerHTML = day
+        ? "이 날짜에는 아직 품목이 없어요.<br>오른쪽 위 <strong>+ 품목 추가</strong>로 판매한 품목을 넣어 주세요."
+        : "아직 판매 기록이 없어요.<br><strong>+ 날짜</strong>로 날짜를 만들고 <strong>+ 품목 추가</strong>로 시작하거나,<br>쿠팡 윙 데이터가 올라오면 <strong>최신 데이터 새로고침</strong>으로 받아오세요.";
+      list.appendChild(empty);
+      return;
+    }
+
+    day.items.forEach((item, idx) => {
+      const cost = loadCost(item.key);
+      const price = num(item.price);
+      const qty = num(item.qty);
+      const cancelQty = num(item.cancel);
+      const effectiveCost = cost === null ? 0 : cost;
+
+      const unitNet = Math.round(price - effectiveCost - price * (FEE_RATE / 100));
+      const itemTotal = qty * unitNet;
+      const unitMargin = price > 0 ? (unitNet / price) * 100 : 0;
+
+      const card = document.createElement("div");
+      card.className = "item-card" + (cost === null && qty > 0 ? " missing-cost" : "");
+      card.innerHTML = `
+        <div class="item-head">
+          <div>
+            <div class="item-name">${escapeHtml(item.name)}</div>
+            <div class="item-sub">실판매 ${fmt(qty)}개 · 취소·반품 ${fmt(cancelQty)}개 제외</div>
+          </div>
+          <div class="item-net">
+            <div class="item-net-val mono">${fmtSigned(itemTotal)}원</div>
+            <div class="item-net-sub">광고비 차감 전 마진</div>
+          </div>
+        </div>
+        <div class="item-inputs">
+          <div class="field">
+            <label>원가 (1개·택배비 포함)</label>
+            <div class="input-wrap">
+              <input type="number" step="10" inputmode="numeric" placeholder="미입력" value="${cost === null ? "" : cost}" data-role="cost">
+              <span class="unit">원</span>
+            </div>
+          </div>
+          <div class="field">
+            <label>판매가</label>
+            <div class="input-wrap">
+              <input type="number" step="100" inputmode="numeric" value="${price}" data-role="price">
+              <span class="unit">원</span>
+            </div>
+          </div>
+          <div class="field">
+            <label>실판매 수량</label>
+            <div class="input-wrap">
+              <input type="number" step="1" inputmode="numeric" value="${qty}" data-role="qty">
+              <span class="unit">개</span>
+            </div>
+          </div>
+          <div class="field">
+            <label>취소·반품</label>
+            <div class="input-wrap">
+              <input type="number" step="1" inputmode="numeric" value="${cancelQty}" data-role="cancel">
+              <span class="unit">개</span>
+            </div>
+          </div>
+        </div>
+        <div class="item-unit-info">
+          <span>개당 순수익: <strong class="mono">${fmtSigned(unitNet)}원</strong></span>
+          <span>개당 마진율: <strong class="mono">${unitMargin.toFixed(1)}%</strong></span>
+        </div>
+      `;
+
+      card.querySelectorAll("input").forEach((inp) => {
+        inp.addEventListener("input", () => {
+          const role = inp.dataset.role;
+          if (role === "cost") {
+            saveCost(item.key, inp.value.trim() === "" ? null : Number(inp.value));
+          } else {
+            day.items[idx][role] = Math.max(0, Number(inp.value) || 0);
+            saveDay(currentDate, day);
+          }
+          const c = loadCost(item.key);
+          const p = num(day.items[idx].price);
+          const g = num(day.items[idx].qty);
+          const a = num(day.items[idx].cancel);
+          const ec = c === null ? 0 : c;
+          const un = Math.round(p - ec - p * (FEE_RATE / 100));
+          const um = p > 0 ? (un / p) * 100 : 0;
+          card.classList.toggle("missing-cost", c === null && g > 0);
+          card.querySelector(".item-net-val").textContent = `${fmtSigned(g * un)}원`;
+          const spans = card.querySelectorAll(".item-unit-info strong");
+          spans[0].textContent = `${fmtSigned(un)}원`;
+          spans[1].textContent = `${um.toFixed(1)}%`;
+          card.querySelector(".item-sub").textContent = `실판매 ${fmt(g)}개 · 취소·반품 ${fmt(a)}개 제외`;
+          computeAndRenderTotals();
+          if (activeTab === "overview") renderOverview();
+        });
+      });
+
+      list.appendChild(card);
+    });
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  }
+
+  function renderOverview() {
+    sortedDates = Object.keys(days).sort((a, b) => b.localeCompare(a));
+    let sumRev = 0, sumProfit = 0, sumQty = 0, sumAd = 0, maxRev = 1;
+    const rows = sortedDates.map((d) => {
+      const s = calcDaySummary(days[d]);
+      sumRev += s.totalRev;
+      sumProfit += s.netProfit;
+      sumQty += s.totalQty;
+      sumAd += s.totalAd;
+      if (s.totalRev > maxRev) maxRev = s.totalRev;
+      return { date: d, ...s };
+    });
+    const avgMargin = sumRev > 0 ? (sumProfit / sumRev) * 100 : 0;
+
+    document.getElementById("overviewKpis").innerHTML = `
+      <div class="kpi-box">
+        <div class="kpi-label">누적 순수익 (${rows.length}일)</div>
+        <div class="kpi-val ${sumProfit >= 0 ? 'plus' : 'deduct'}">${fmtSigned(sumProfit)}원</div>
+        <div class="kpi-sub">평균 순마진 ${avgMargin.toFixed(1)}%</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">누적 실판매 매출</div>
+        <div class="kpi-val">${fmt(sumRev)}원</div>
+        <div class="kpi-sub">총 ${fmt(sumQty)}개 (취소·반품 제외)</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">총 광고비 (부가세 포함)</div>
+        <div class="kpi-val deduct">-${fmt(sumAd)}원</div>
+        <div class="kpi-sub">부가세 ${AD_VAT_RATE}% 포함</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">개당 평균 순수익</div>
+        <div class="kpi-val">${sumQty > 0 ? fmtSigned(sumProfit / sumQty) : 0}원</div>
+        <div class="kpi-sub">수수료 ${FEE_RATE}% 고정</div>
+      </div>
+    `;
+
+    const chartEl = document.getElementById("overviewChart");
+    if (rows.length === 0) {
+      chartEl.innerHTML = `<div class="empty-hint">기록이 쌓이면 날짜별 매출·순수익 추이를 여기에서 볼 수 있어요.</div>`;
+    } else {
+      chartEl.innerHTML = rows.map((r) => {
+        const revPct = Math.max(2, Math.round((r.totalRev / maxRev) * 100));
+        const profPct = r.totalRev > 0 ? Math.max(0, Math.round((Math.max(0, r.netProfit) / maxRev) * 100)) : 0;
+        return `
+          <div class="chart-row">
+            <div class="chart-row-head">
+              <span>${r.date} (${fmt(r.totalQty)}개)</span>
+              <span class="mono ${r.netProfit >= 0 ? 'plus' : 'deduct'}">${fmtSigned(r.netProfit)}원 (${r.netMargin.toFixed(1)}%)</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-rev" style="width:${revPct}%">
+                <div class="bar-profit ${r.netProfit < 0 ? 'loss' : ''}" style="width:${revPct > 0 ? Math.min(100, Math.round((profPct / revPct) * 100)) : 0}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    const listEl = document.getElementById("overviewList");
+    listEl.innerHTML = "";
+    if (rows.length === 0) {
+      listEl.innerHTML = `<div class="empty-card">아직 기록된 날짜가 없어요.<br>일별 정산에서 <strong>+ 날짜</strong>로 하루씩 기록하면 여기에 쌓여요.</div>`;
+      return;
+    }
+    rows.forEach((r) => {
+      const card = document.createElement("div");
+      card.className = "day-row-card";
+      card.innerHTML = `
+        <div class="day-row-top">
+          <div class="day-row-date">
+            <span>${r.date}</span>
+            ${r.missingCostCount > 0 ? `<span class="pill amber">원가 미입력 ${r.missingCostCount}</span>` : ""}
+          </div>
+          <div class="day-row-profit ${r.netProfit >= 0 ? 'plus' : 'deduct'}">
+            ${fmtSigned(r.netProfit)}원 <span style="font-size:12px;font-weight:700;">(${r.netMargin.toFixed(1)}%)</span>
+          </div>
+        </div>
+        <div class="day-row-metrics">
+          <div>실판매 <strong>${fmt(r.totalQty)}개</strong></div>
+          <div>매출 <strong>${fmt(r.totalRev)}원</strong></div>
+          <div>원가·수수료 <strong>-${fmt(r.totalCost + r.fee)}원</strong></div>
+          <div>광고비(VAT) <strong>-${fmt(r.totalAd)}원</strong></div>
+        </div>
+      `;
+      card.onclick = () => {
+        selectDate(r.date);
+        setTab("daily");
+      };
+      listEl.appendChild(card);
+    });
+  }
+
+  function renderAll() {
+    if (currentDate && !days[currentDate]) currentDate = null;
+    renderDateBar();
+    renderSettings();
+    computeAndRenderTotals();
+    renderItems();
+    if (activeTab === "overview") renderOverview();
+  }
+
+  function refreshDaysFromStore(keepDate) {
+    days = buildDays();
+    sortedDates = Object.keys(days).sort((a, b) => b.localeCompare(a));
+    const want = keepDate || currentDate;
+    if (want && days[want]) currentDate = want;
+    else currentDate = sortedDates[0] || null;
+  }
+
+  async function loadDataAndRender(isRefresh) {
+    const btn = document.getElementById("btnRefresh");
+    if (btn) btn.disabled = true;
+    if (isRefresh) setDataStatus("최신 데이터를 받는 중…");
+    try {
+      await fetchServerData();
+      refreshDaysFromStore();
+      const n = Object.keys(serverDays).length;
+      if (n > 0) {
+        setDataStatus(
+          (isRefresh ? "새로고침 완료 · " : "") +
+          `쿠팡 기록 ${n}일치` + (serverUpdatedAt ? ` · ${fmtStamp(serverUpdatedAt)} 기준` : "")
+        );
+      } else {
+        setDataStatus(
+          (isRefresh ? "새로고침 완료 · " : "") +
+          "서버에 올라온 판매 기록이 아직 없어요 · 직접 추가해서 쓸 수 있어요"
+        );
+      }
+    } catch (e) {
+      refreshDaysFromStore();
+      setDataStatus(
+        "서버 데이터를 못 받았어요 · 폰에 저장된 기록으로 표시 중" +
+        (isRefresh ? " (인터넷 연결을 확인해 주세요)" : "")
+      );
+    } finally {
+      renderAll();
+      setTab(activeTab);
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  document.getElementById("inpAdSpend").addEventListener("input", (e) => {
+    const day = currentDay();
+    if (!day) return;
+    day.adSpend = Math.max(0, Number(e.target.value) || 0);
+    saveDay(currentDate, day);
+    computeAndRenderTotals();
+    if (activeTab === "overview") renderOverview();
+  });
+
+  const modalBackdrop = document.getElementById("modalBackdrop");
+  let modalOnSave = null;
+  document.getElementById("modalCancel").onclick = () => modalBackdrop.classList.remove("open");
+  document.getElementById("modalSave").onclick = () => { if (modalOnSave) modalOnSave(); };
+
+  function ensureDay(dateStr) {
+    if (!days[dateStr]) {
+      const templateFrom = (currentDate && days[currentDate]) || (sortedDates[0] && days[sortedDates[0]]) || null;
+      const templateItems = templateFrom
+        ? templateFrom.items.map((it) => ({ key: it.key, name: it.name, price: it.price, qty: 0, cancel: 0 }))
+        : [];
+      days[dateStr] = { date: dateStr, adSpend: 0, items: templateItems };
+      saveDay(dateStr, days[dateStr]);
+    }
+    return days[dateStr];
+  }
+
+  function openAddDateModal() {
+    const today = todayStr();
+    document.getElementById("modalTitle").textContent = "새 날짜 정산 추가";
+    document.getElementById("modalBody").innerHTML = `
+      <div class="field"><label>날짜 (YYYY-MM-DD)</label><div class="input-wrap"><input id="mDate" type="date" value="${today}"></div></div>
+      <div class="field"><label>집행 광고비 (원, 부가세 별도)</label><div class="input-wrap"><input id="mAd" type="number" inputmode="numeric" value="${days[today] ? (days[today].adSpend || 0) : 0}"></div></div>
+    `;
+    // 이미 있는 날짜를 고르면 그 날 광고비를 보여 준다(덮어쓰기 방지)
+    document.getElementById("mDate").addEventListener("change", (e) => {
+      const d = e.target.value;
+      document.getElementById("mAd").value = days[d] ? (days[d].adSpend || 0) : 0;
+    });
+    modalOnSave = () => {
+      const d = document.getElementById("mDate").value;
+      if (!d) return;
+      const adSpend = Math.max(0, Number(document.getElementById("mAd").value) || 0);
+      if (!days[d]) {
+        days[d] = { date: d, adSpend, items: [] };
+        const templateFrom = (currentDate && days[currentDate]) || null;
+        if (templateFrom && templateFrom !== days[d]) {
+          days[d].items = templateFrom.items.map((it) => ({ key: it.key, name: it.name, price: it.price, qty: 0, cancel: 0 }));
+        }
+        saveDay(d, days[d]);
+      } else {
+        days[d].adSpend = adSpend;
+        saveDay(d, days[d]);
+      }
+      currentDate = d;
+      sessionStorage.setItem("selected_date", d);
+      modalBackdrop.classList.remove("open");
+      renderAll();
+    };
+    modalBackdrop.classList.add("open");
+  }
+
+  document.getElementById("btnAddItem").onclick = () => {
+    if (!currentDate) {
+      const d = todayStr();
+      ensureDay(d);
+      currentDate = d;
+      sessionStorage.setItem("selected_date", d);
+      renderAll();
+    }
+    document.getElementById("modalTitle").textContent = "품목 추가";
+    document.getElementById("modalBody").innerHTML = `
+      <div class="field"><label>품목명 (예: 경북 부사사과 5kg)</label><div class="input-wrap"><input id="mName" type="text" placeholder="품목명 입력"></div></div>
+      <div class="field"><label>판매가 (원)</label><div class="input-wrap"><input id="mPrice" type="number" inputmode="numeric" value="15000"></div></div>
+      <div class="field"><label>원가 (원 · 택배비 포함)</label><div class="input-wrap"><input id="mCost" type="number" inputmode="numeric" placeholder="선택"></div></div>
+    `;
+    modalOnSave = () => {
+      const name = document.getElementById("mName").value.trim();
+      if (!name) return;
+      const price = Math.max(0, Number(document.getElementById("mPrice").value) || 0);
+      const costRaw = document.getElementById("mCost").value.trim();
+      const key = name;
+      if (costRaw !== "") saveCost(key, Number(costRaw));
+      const day = currentDay() || ensureDay(currentDate);
+      if (!day.items.some((it) => it.key === key)) {
+        day.items.push({ key, name, price, qty: 0, cancel: 0 });
+        saveDay(currentDate, day);
+      }
+      modalBackdrop.classList.remove("open");
+      renderAll();
+    };
+    modalBackdrop.classList.add("open");
+  };
+
+  // ── 시작 ──────────────────────────────────────────────────────
+  days = buildDays();
+  sortedDates = Object.keys(days).sort((a, b) => b.localeCompare(a));
+  if (!currentDate || !days[currentDate]) currentDate = sortedDates[0] || null;
+
+  renderAll();
+  setTab(activeTab);
+
+  document.getElementById("btnRefresh").addEventListener("click", () => {
+    loadDataAndRender(true);
+  });
+
+  loadDataAndRender(false);
+})();
+</script>
+</body>
+</html>
