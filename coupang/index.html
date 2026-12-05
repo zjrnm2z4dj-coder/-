@@ -792,14 +792,19 @@
     const date = String(raw.date || dateHint || "").slice(0, 10);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
     const items = (Array.isArray(raw.items) ? raw.items : [])
-      .filter((it) => it && it.key)
-      .map((it) => ({
-        key: String(it.key),
-        name: String(it.name || it.key),
-        price: Math.max(0, num(it.price)),
-        qty: Math.max(0, num(it.qty)),
-        cancel: Math.max(0, num(it.cancel)),
-      }));
+      .map((it) => {
+        if (!it || typeof it !== "object") return null;
+        const key = String(it.key || it.name || "").trim();
+        if (!key) return null;
+        return {
+          key,
+          name: String(it.name || key),
+          price: Math.max(0, num(it.price)),
+          qty: Math.max(0, num(it.qty)),
+          cancel: Math.max(0, num(it.cancel)),
+        };
+      })
+      .filter(Boolean);
     return { date, adSpend: Math.max(0, num(raw.adSpend)), items };
   }
 
