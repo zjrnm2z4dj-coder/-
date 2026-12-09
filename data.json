@@ -1,526 +1,603 @@
 {
-  "generated_at": "2026-12-09T06:55:00+09:00",
-  "source": "토스쇼핑 파트너스 일일 정산 정리",
-  "days": {
-    "2026-12-08": {
-      "adSpend": 1014078,
-      "items": [
-        {
-          "key": "부사사과 5kg",
-          "name": "경북 부사사과 5kg",
-          "price": 10989,
-          "gen": 38,
-          "ad": 356,
-          "cancel": 28
-        },
-        {
-          "key": "부사사과 10kg",
-          "name": "경북 부사사과 10kg",
-          "price": 19900,
-          "gen": 42,
-          "ad": 41,
-          "cancel": 4
-        },
-        {
-          "key": "부사사과 3kg",
-          "name": "경북 부사사과 3kg",
-          "price": 9900,
-          "gen": 5,
-          "ad": 11,
-          "cancel": 1
-        },
-        {
-          "key": "미니밤호박 3kg",
-          "name": "제주 미니 밤호박 3kg",
-          "price": 13900,
-          "gen": 2,
-          "ad": 0,
-          "cancel": 0
-        },
-        {
-          "key": "황금향 10kg",
-          "name": "제주 황금향 10kg",
-          "price": 33900,
-          "gen": 1,
-          "ad": 0,
-          "cancel": 0
-        },
-        {
-          "key": "황금향 5kg",
-          "name": "제주 황금향 5kg",
-          "price": 18500,
-          "gen": 1,
-          "ad": 0,
-          "cancel": 0
-        },
-        {
-          "key": "골드키위 5kg",
-          "name": "고당도 골드키위 5kg",
-          "price": 29900,
-          "gen": 1,
-          "ad": 0,
-          "cancel": 0
-        }
-      ]
+ "generated_at": "2026-12-10T06:52:00+09:00",
+ "source": "토스쇼핑 파트너스 일일 정산 정리",
+ "days": {
+  "2026-12-08": {
+   "adSpend": 1014078,
+   "items": [
+    {
+     "key": "부사사과 5kg",
+     "name": "경북 부사사과 5kg",
+     "price": 10989,
+     "gen": 38,
+     "ad": 356,
+     "cancel": 28
     },
-    "2026-12-07": {
-      "adSpend": 1243110,
-      "items": [
-        {
-          "key": "부사사과 5kg",
-          "name": "경북 부사사과 5kg",
-          "price": 10900,
-          "gen": 81,
-          "ad": 493,
-          "cancel": 32
-        },
-        {
-          "key": "부사사과 10kg",
-          "name": "경북 부사사과 10kg",
-          "price": 19900,
-          "gen": 37,
-          "ad": 28,
-          "cancel": 3
-        },
-        {
-          "key": "부사사과 3kg",
-          "name": "경북 부사사과 3kg",
-          "price": 9900,
-          "gen": 12,
-          "ad": 4,
-          "cancel": 0
-        },
-        {
-          "key": "골드키위 2kg",
-          "name": "고당도 골드키위 2kg",
-          "price": 12900,
-          "gen": 3,
-          "ad": 0,
-          "cancel": 0
-        },
-        {
-          "key": "골드키위 3kg",
-          "name": "고당도 골드키위 3kg",
-          "price": 18900,
-          "gen": 3,
-          "ad": 0,
-          "cancel": 0
-        },
-        {
-          "key": "미니밤호박 3kg",
-          "name": "제주 미니 밤호박 3kg",
-          "price": 13900,
-          "gen": 2,
-          "ad": 0,
-          "cancel": 0
-        },
-        {
-          "key": "골드키위 5kg",
-          "name": "고당도 골드키위 5kg",
-          "price": 29900,
-          "gen": 1,
-          "ad": 0,
-          "cancel": 0
-        },
-        {
-          "key": "미니밤호박 5kg",
-          "name": "제주 미니 밤호박 5kg",
-          "price": 22900,
-          "gen": 1,
-          "ad": 0,
-          "cancel": 0
-        },
-        {
-          "key": "황금향 5kg",
-          "name": "제주 황금향 5kg",
-          "price": 18500,
-          "gen": 1,
-          "ad": 0,
-          "cancel": 0
-        }
-      ]
+    {
+     "key": "부사사과 10kg",
+     "name": "경북 부사사과 10kg",
+     "price": 19900,
+     "gen": 42,
+     "ad": 41,
+     "cancel": 4
     },
-    "2026-12-06": {
-      "adSpend": 1301089,
-      "items": [
-        {
-          "key": "부사사과 5kg",
-          "name": "경북 부사사과 5kg",
-          "price": 10900,
-          "gen": 238,
-          "ad": 413,
-          "cancel": 38
-        },
-        {
-          "key": "부사사과 10kg",
-          "name": "경북 부사사과 10kg",
-          "price": 19900,
-          "gen": 54,
-          "ad": 46,
-          "cancel": 3
-        },
-        {
-          "key": "부사사과 3kg",
-          "name": "경북 부사사과 3kg",
-          "price": 9900,
-          "gen": 7,
-          "ad": 6,
-          "cancel": 0
-        },
-        {
-          "key": "미니밤호박 3kg",
-          "name": "제주 미니 밤호박 3kg",
-          "price": 13900,
-          "gen": 4,
-          "ad": 0,
-          "cancel": 0
-        },
-        {
-          "key": "골드키위 3kg",
-          "name": "고당도 골드키위 3kg",
-          "price": 18900,
-          "gen": 1,
-          "ad": 0,
-          "cancel": 0
-        },
-        {
-          "key": "황금향 5kg",
-          "name": "제주 황금향 5kg",
-          "price": 18500,
-          "gen": 1,
-          "ad": 0,
-          "cancel": 0
-        },
-        {
-          "key": "골드키위 5kg",
-          "name": "고당도 골드키위 5kg",
-          "price": 29900,
-          "gen": 1,
-          "ad": 0,
-          "cancel": 0
-        },
-        {
-          "key": "대봉감 5kg",
-          "name": "경남 대봉감 5kg",
-          "price": 12900,
-          "gen": 1,
-          "ad": 0,
-          "cancel": 0
-        }
-      ]
+    {
+     "key": "부사사과 3kg",
+     "name": "경북 부사사과 3kg",
+     "price": 9900,
+     "gen": 5,
+     "ad": 11,
+     "cancel": 1
     },
-    "2026-12-05": {
-      "adSpend": 1291916,
-      "items": [
-        {
-          "key": "부사사과 5kg",
-          "name": "경북 부사사과 5kg",
-          "price": 10900,
-          "gen": 454,
-          "ad": 363,
-          "cancel": 48
-        },
-        {
-          "key": "부사사과 10kg",
-          "name": "경북 부사사과 10kg",
-          "price": 19900,
-          "gen": 73,
-          "ad": 43,
-          "cancel": 6
-        },
-        {
-          "key": "부사사과 3kg",
-          "name": "경북 부사사과 3kg",
-          "price": 9900,
-          "gen": 19,
-          "ad": 11,
-          "cancel": 1
-        },
-        {
-          "key": "골드키위 3kg",
-          "name": "고당도 골드키위 3kg",
-          "price": 18900,
-          "gen": 2,
-          "ad": 0,
-          "cancel": 0
-        },
-        {
-          "key": "골드키위 5kg",
-          "name": "고당도 골드키위 5kg",
-          "price": 29900,
-          "gen": 2,
-          "ad": 0,
-          "cancel": 0
-        },
-        {
-          "key": "미니밤호박 3kg",
-          "name": "제주 미니 밤호박 3kg",
-          "price": 13900,
-          "gen": 2,
-          "ad": 0,
-          "cancel": 0
-        },
-        {
-          "key": "골드키위 2kg",
-          "name": "고당도 골드키위 2kg",
-          "price": 12900,
-          "gen": 1,
-          "ad": 0,
-          "cancel": 0
-        },
-        {
-          "key": "미니밤호박 5kg",
-          "name": "제주 미니 밤호박 5kg",
-          "price": 22900,
-          "gen": 1,
-          "ad": 0,
-          "cancel": 0
-        },
-        {
-          "key": "황금향 5kg",
-          "name": "제주 황금향 5kg",
-          "price": 18500,
-          "gen": 1,
-          "ad": 0,
-          "cancel": 0
-        }
-      ]
+    {
+     "key": "미니밤호박 3kg",
+     "name": "제주 미니 밤호박 3kg",
+     "price": 13900,
+     "gen": 2,
+     "ad": 0,
+     "cancel": 0
     },
-    "2026-12-04": {
-      "adSpend": 1008433,
-      "items": [
-        {
-          "key": "부사사과 5kg",
-          "name": "경북 부사사과 5kg",
-          "price": 10900,
-          "gen": 625,
-          "ad": 227,
-          "cancel": 25
-        },
-        {
-          "key": "부사사과 10kg",
-          "name": "경북 부사사과 10kg",
-          "price": 19900,
-          "gen": 88,
-          "ad": 27,
-          "cancel": 5
-        },
-        {
-          "key": "부사사과 3kg",
-          "name": "경북 부사사과 3kg",
-          "price": 9900,
-          "gen": 15,
-          "ad": 3,
-          "cancel": 2
-        },
-        {
-          "key": "골드키위 3kg",
-          "name": "고당도 골드키위 3kg",
-          "price": 18900,
-          "gen": 1,
-          "ad": 0,
-          "cancel": 1
-        }
-      ]
+    {
+     "key": "황금향 10kg",
+     "name": "제주 황금향 10kg",
+     "price": 33900,
+     "gen": 1,
+     "ad": 0,
+     "cancel": 0
     },
-    "2026-12-03": {
-      "adSpend": 704076,
-      "items": [
-        {
-          "key": "부사사과 5kg",
-          "name": "경북 부사사과 5kg",
-          "price": 10900,
-          "gen": 831,
-          "ad": 189,
-          "cancel": 48
-        },
-        {
-          "key": "부사사과 10kg",
-          "name": "경북 부사사과 10kg",
-          "price": 19900,
-          "gen": 101,
-          "ad": 18,
-          "cancel": 5
-        },
-        {
-          "key": "부사사과 3kg",
-          "name": "경북 부사사과 3kg",
-          "price": 9900,
-          "gen": 12,
-          "ad": 0,
-          "cancel": 2
-        },
-        {
-          "key": "미니밤호박 3kg",
-          "name": "제주 미니 밤호박 3kg",
-          "price": 13900,
-          "gen": 4,
-          "ad": 0,
-          "cancel": 0
-        },
-        {
-          "key": "대봉감 10kg",
-          "name": "경남 대봉감 10kg",
-          "price": 16900,
-          "gen": 0,
-          "ad": 2,
-          "cancel": 1
-        },
-        {
-          "key": "골드키위 2kg",
-          "name": "고당도 골드키위 2kg",
-          "price": 12900,
-          "gen": 1,
-          "ad": 0,
-          "cancel": 0
-        },
-        {
-          "key": "골드키위 5kg",
-          "name": "고당도 골드키위 5kg",
-          "price": 29900,
-          "gen": 1,
-          "ad": 0,
-          "cancel": 0
-        }
-      ]
+    {
+     "key": "황금향 5kg",
+     "name": "제주 황금향 5kg",
+     "price": 18500,
+     "gen": 1,
+     "ad": 0,
+     "cancel": 0
     },
-    "2026-12-02": {
-      "adSpend": 559551,
-      "items": [
-        {
-          "key": "부사사과 5kg",
-          "name": "경북 부사사과 5kg",
-          "price": 10900,
-          "gen": 139,
-          "ad": 187,
-          "cancel": 19
-        },
-        {
-          "key": "부사사과 10kg",
-          "name": "경북 부사사과 10kg",
-          "price": 19900,
-          "gen": 28,
-          "ad": 12,
-          "cancel": 0
-        },
-        {
-          "key": "부사사과 3kg",
-          "name": "경북 부사사과 3kg",
-          "price": 9900,
-          "gen": 3,
-          "ad": 1,
-          "cancel": 0
-        },
-        {
-          "key": "대봉감 10kg",
-          "name": "경남 대봉감 10kg",
-          "price": 16900,
-          "gen": 0,
-          "ad": 2,
-          "cancel": 1
-        },
-        {
-          "key": "미니밤호박 5kg",
-          "name": "제주 미니 밤호박 5kg",
-          "price": 22900,
-          "gen": 2,
-          "ad": 0,
-          "cancel": 0
-        },
-        {
-          "key": "골드키위 2kg",
-          "name": "고당도 골드키위 2kg",
-          "price": 12900,
-          "gen": 2,
-          "ad": 0,
-          "cancel": 0
-        },
-        {
-          "key": "골드키위 3kg",
-          "name": "고당도 골드키위 3kg",
-          "price": 18900,
-          "gen": 2,
-          "ad": 0,
-          "cancel": 0
-        },
-        {
-          "key": "골드키위 5kg",
-          "name": "고당도 골드키위 5kg",
-          "price": 29900,
-          "gen": 2,
-          "ad": 0,
-          "cancel": 0
-        }
-      ]
-    },
-    "2026-12-01": {
-      "adSpend": 405099,
-      "items": [
-        {
-          "key": "부사사과 5kg",
-          "name": "경북 부사사과 5kg",
-          "price": 10900,
-          "gen": 16,
-          "ad": 63,
-          "cancel": 3
-        },
-        {
-          "key": "부사사과 10kg",
-          "name": "경북 부사사과 10kg",
-          "price": 19900,
-          "gen": 8,
-          "ad": 1,
-          "cancel": 1
-        },
-        {
-          "key": "부사사과 3kg",
-          "name": "경북 부사사과 3kg",
-          "price": 9900,
-          "gen": 3,
-          "ad": 6,
-          "cancel": 1
-        },
-        {
-          "key": "대봉감 10kg",
-          "name": "경남 대봉감 10kg",
-          "price": 16900,
-          "gen": 0,
-          "ad": 2,
-          "cancel": 0
-        },
-        {
-          "key": "황금향 5kg",
-          "name": "제주 황금향 5kg",
-          "price": 18500,
-          "gen": 0,
-          "ad": 1,
-          "cancel": 0
-        },
-        {
-          "key": "미니밤호박 3kg",
-          "name": "제주 미니 밤호박 3kg",
-          "price": 13900,
-          "gen": 1,
-          "ad": 0,
-          "cancel": 0
-        },
-        {
-          "key": "미니밤호박 5kg",
-          "name": "제주 미니 밤호박 5kg",
-          "price": 22900,
-          "gen": 1,
-          "ad": 0,
-          "cancel": 0
-        },
-        {
-          "key": "골드키위 3kg",
-          "name": "고당도 골드키위 3kg",
-          "price": 18900,
-          "gen": 1,
-          "ad": 0,
-          "cancel": 0
-        }
-      ]
+    {
+     "key": "골드키위 5kg",
+     "name": "고당도 골드키위 5kg",
+     "price": 29900,
+     "gen": 1,
+     "ad": 0,
+     "cancel": 0
     }
+   ]
+  },
+  "2026-12-07": {
+   "adSpend": 1243110,
+   "items": [
+    {
+     "key": "부사사과 5kg",
+     "name": "경북 부사사과 5kg",
+     "price": 10900,
+     "gen": 81,
+     "ad": 493,
+     "cancel": 32
+    },
+    {
+     "key": "부사사과 10kg",
+     "name": "경북 부사사과 10kg",
+     "price": 19900,
+     "gen": 37,
+     "ad": 28,
+     "cancel": 3
+    },
+    {
+     "key": "부사사과 3kg",
+     "name": "경북 부사사과 3kg",
+     "price": 9900,
+     "gen": 12,
+     "ad": 4,
+     "cancel": 0
+    },
+    {
+     "key": "골드키위 2kg",
+     "name": "고당도 골드키위 2kg",
+     "price": 12900,
+     "gen": 3,
+     "ad": 0,
+     "cancel": 0
+    },
+    {
+     "key": "골드키위 3kg",
+     "name": "고당도 골드키위 3kg",
+     "price": 18900,
+     "gen": 3,
+     "ad": 0,
+     "cancel": 0
+    },
+    {
+     "key": "미니밤호박 3kg",
+     "name": "제주 미니 밤호박 3kg",
+     "price": 13900,
+     "gen": 2,
+     "ad": 0,
+     "cancel": 0
+    },
+    {
+     "key": "골드키위 5kg",
+     "name": "고당도 골드키위 5kg",
+     "price": 29900,
+     "gen": 1,
+     "ad": 0,
+     "cancel": 0
+    },
+    {
+     "key": "미니밤호박 5kg",
+     "name": "제주 미니 밤호박 5kg",
+     "price": 22900,
+     "gen": 1,
+     "ad": 0,
+     "cancel": 0
+    },
+    {
+     "key": "황금향 5kg",
+     "name": "제주 황금향 5kg",
+     "price": 18500,
+     "gen": 1,
+     "ad": 0,
+     "cancel": 0
+    }
+   ]
+  },
+  "2026-12-06": {
+   "adSpend": 1301089,
+   "items": [
+    {
+     "key": "부사사과 5kg",
+     "name": "경북 부사사과 5kg",
+     "price": 10900,
+     "gen": 238,
+     "ad": 413,
+     "cancel": 38
+    },
+    {
+     "key": "부사사과 10kg",
+     "name": "경북 부사사과 10kg",
+     "price": 19900,
+     "gen": 54,
+     "ad": 46,
+     "cancel": 3
+    },
+    {
+     "key": "부사사과 3kg",
+     "name": "경북 부사사과 3kg",
+     "price": 9900,
+     "gen": 7,
+     "ad": 6,
+     "cancel": 0
+    },
+    {
+     "key": "미니밤호박 3kg",
+     "name": "제주 미니 밤호박 3kg",
+     "price": 13900,
+     "gen": 4,
+     "ad": 0,
+     "cancel": 0
+    },
+    {
+     "key": "골드키위 3kg",
+     "name": "고당도 골드키위 3kg",
+     "price": 18900,
+     "gen": 1,
+     "ad": 0,
+     "cancel": 0
+    },
+    {
+     "key": "황금향 5kg",
+     "name": "제주 황금향 5kg",
+     "price": 18500,
+     "gen": 1,
+     "ad": 0,
+     "cancel": 0
+    },
+    {
+     "key": "골드키위 5kg",
+     "name": "고당도 골드키위 5kg",
+     "price": 29900,
+     "gen": 1,
+     "ad": 0,
+     "cancel": 0
+    },
+    {
+     "key": "대봉감 5kg",
+     "name": "경남 대봉감 5kg",
+     "price": 12900,
+     "gen": 1,
+     "ad": 0,
+     "cancel": 0
+    }
+   ]
+  },
+  "2026-12-05": {
+   "adSpend": 1291916,
+   "items": [
+    {
+     "key": "부사사과 5kg",
+     "name": "경북 부사사과 5kg",
+     "price": 10900,
+     "gen": 454,
+     "ad": 363,
+     "cancel": 48
+    },
+    {
+     "key": "부사사과 10kg",
+     "name": "경북 부사사과 10kg",
+     "price": 19900,
+     "gen": 73,
+     "ad": 43,
+     "cancel": 6
+    },
+    {
+     "key": "부사사과 3kg",
+     "name": "경북 부사사과 3kg",
+     "price": 9900,
+     "gen": 19,
+     "ad": 11,
+     "cancel": 1
+    },
+    {
+     "key": "골드키위 3kg",
+     "name": "고당도 골드키위 3kg",
+     "price": 18900,
+     "gen": 2,
+     "ad": 0,
+     "cancel": 0
+    },
+    {
+     "key": "골드키위 5kg",
+     "name": "고당도 골드키위 5kg",
+     "price": 29900,
+     "gen": 2,
+     "ad": 0,
+     "cancel": 0
+    },
+    {
+     "key": "미니밤호박 3kg",
+     "name": "제주 미니 밤호박 3kg",
+     "price": 13900,
+     "gen": 2,
+     "ad": 0,
+     "cancel": 0
+    },
+    {
+     "key": "골드키위 2kg",
+     "name": "고당도 골드키위 2kg",
+     "price": 12900,
+     "gen": 1,
+     "ad": 0,
+     "cancel": 0
+    },
+    {
+     "key": "미니밤호박 5kg",
+     "name": "제주 미니 밤호박 5kg",
+     "price": 22900,
+     "gen": 1,
+     "ad": 0,
+     "cancel": 0
+    },
+    {
+     "key": "황금향 5kg",
+     "name": "제주 황금향 5kg",
+     "price": 18500,
+     "gen": 1,
+     "ad": 0,
+     "cancel": 0
+    }
+   ]
+  },
+  "2026-12-04": {
+   "adSpend": 1008433,
+   "items": [
+    {
+     "key": "부사사과 5kg",
+     "name": "경북 부사사과 5kg",
+     "price": 10900,
+     "gen": 625,
+     "ad": 227,
+     "cancel": 25
+    },
+    {
+     "key": "부사사과 10kg",
+     "name": "경북 부사사과 10kg",
+     "price": 19900,
+     "gen": 88,
+     "ad": 27,
+     "cancel": 5
+    },
+    {
+     "key": "부사사과 3kg",
+     "name": "경북 부사사과 3kg",
+     "price": 9900,
+     "gen": 15,
+     "ad": 3,
+     "cancel": 2
+    },
+    {
+     "key": "골드키위 3kg",
+     "name": "고당도 골드키위 3kg",
+     "price": 18900,
+     "gen": 1,
+     "ad": 0,
+     "cancel": 1
+    }
+   ]
+  },
+  "2026-12-03": {
+   "adSpend": 704076,
+   "items": [
+    {
+     "key": "부사사과 5kg",
+     "name": "경북 부사사과 5kg",
+     "price": 10900,
+     "gen": 831,
+     "ad": 189,
+     "cancel": 48
+    },
+    {
+     "key": "부사사과 10kg",
+     "name": "경북 부사사과 10kg",
+     "price": 19900,
+     "gen": 101,
+     "ad": 18,
+     "cancel": 5
+    },
+    {
+     "key": "부사사과 3kg",
+     "name": "경북 부사사과 3kg",
+     "price": 9900,
+     "gen": 12,
+     "ad": 0,
+     "cancel": 2
+    },
+    {
+     "key": "미니밤호박 3kg",
+     "name": "제주 미니 밤호박 3kg",
+     "price": 13900,
+     "gen": 4,
+     "ad": 0,
+     "cancel": 0
+    },
+    {
+     "key": "대봉감 10kg",
+     "name": "경남 대봉감 10kg",
+     "price": 16900,
+     "gen": 0,
+     "ad": 2,
+     "cancel": 1
+    },
+    {
+     "key": "골드키위 2kg",
+     "name": "고당도 골드키위 2kg",
+     "price": 12900,
+     "gen": 1,
+     "ad": 0,
+     "cancel": 0
+    },
+    {
+     "key": "골드키위 5kg",
+     "name": "고당도 골드키위 5kg",
+     "price": 29900,
+     "gen": 1,
+     "ad": 0,
+     "cancel": 0
+    }
+   ]
+  },
+  "2026-12-02": {
+   "adSpend": 559551,
+   "items": [
+    {
+     "key": "부사사과 5kg",
+     "name": "경북 부사사과 5kg",
+     "price": 10900,
+     "gen": 139,
+     "ad": 187,
+     "cancel": 19
+    },
+    {
+     "key": "부사사과 10kg",
+     "name": "경북 부사사과 10kg",
+     "price": 19900,
+     "gen": 28,
+     "ad": 12,
+     "cancel": 0
+    },
+    {
+     "key": "부사사과 3kg",
+     "name": "경북 부사사과 3kg",
+     "price": 9900,
+     "gen": 3,
+     "ad": 1,
+     "cancel": 0
+    },
+    {
+     "key": "대봉감 10kg",
+     "name": "경남 대봉감 10kg",
+     "price": 16900,
+     "gen": 0,
+     "ad": 2,
+     "cancel": 1
+    },
+    {
+     "key": "미니밤호박 5kg",
+     "name": "제주 미니 밤호박 5kg",
+     "price": 22900,
+     "gen": 2,
+     "ad": 0,
+     "cancel": 0
+    },
+    {
+     "key": "골드키위 2kg",
+     "name": "고당도 골드키위 2kg",
+     "price": 12900,
+     "gen": 2,
+     "ad": 0,
+     "cancel": 0
+    },
+    {
+     "key": "골드키위 3kg",
+     "name": "고당도 골드키위 3kg",
+     "price": 18900,
+     "gen": 2,
+     "ad": 0,
+     "cancel": 0
+    },
+    {
+     "key": "골드키위 5kg",
+     "name": "고당도 골드키위 5kg",
+     "price": 29900,
+     "gen": 2,
+     "ad": 0,
+     "cancel": 0
+    }
+   ]
+  },
+  "2026-12-01": {
+   "adSpend": 405099,
+   "items": [
+    {
+     "key": "부사사과 5kg",
+     "name": "경북 부사사과 5kg",
+     "price": 10900,
+     "gen": 16,
+     "ad": 63,
+     "cancel": 3
+    },
+    {
+     "key": "부사사과 10kg",
+     "name": "경북 부사사과 10kg",
+     "price": 19900,
+     "gen": 8,
+     "ad": 1,
+     "cancel": 1
+    },
+    {
+     "key": "부사사과 3kg",
+     "name": "경북 부사사과 3kg",
+     "price": 9900,
+     "gen": 3,
+     "ad": 6,
+     "cancel": 1
+    },
+    {
+     "key": "대봉감 10kg",
+     "name": "경남 대봉감 10kg",
+     "price": 16900,
+     "gen": 0,
+     "ad": 2,
+     "cancel": 0
+    },
+    {
+     "key": "황금향 5kg",
+     "name": "제주 황금향 5kg",
+     "price": 18500,
+     "gen": 0,
+     "ad": 1,
+     "cancel": 0
+    },
+    {
+     "key": "미니밤호박 3kg",
+     "name": "제주 미니 밤호박 3kg",
+     "price": 13900,
+     "gen": 1,
+     "ad": 0,
+     "cancel": 0
+    },
+    {
+     "key": "미니밤호박 5kg",
+     "name": "제주 미니 밤호박 5kg",
+     "price": 22900,
+     "gen": 1,
+     "ad": 0,
+     "cancel": 0
+    },
+    {
+     "key": "골드키위 3kg",
+     "name": "고당도 골드키위 3kg",
+     "price": 18900,
+     "gen": 1,
+     "ad": 0,
+     "cancel": 0
+    }
+   ]
+  },
+  "2026-12-09": {
+   "adSpend": 1300326,
+   "items": [
+    {
+     "key": "부사사과 5kg",
+     "name": "경북 부사사과 5kg",
+     "price": 11300,
+     "gen": 102,
+     "ad": 485,
+     "cancel": 27
+    },
+    {
+     "key": "부사사과 10kg",
+     "name": "경북 부사사과 10kg",
+     "price": 19900,
+     "gen": 72,
+     "ad": 79,
+     "cancel": 13
+    },
+    {
+     "key": "부사사과 3kg",
+     "name": "경북 부사사과 3kg",
+     "price": 9900,
+     "gen": 10,
+     "ad": 13,
+     "cancel": 3
+    },
+    {
+     "key": "골드키위 3kg",
+     "name": "고당도 골드키위 3kg",
+     "price": 18900,
+     "gen": 7,
+     "ad": 0,
+     "cancel": 0
+    },
+    {
+     "key": "골드키위 5kg",
+     "name": "고당도 골드키위 5kg",
+     "price": 29900,
+     "gen": 3,
+     "ad": 0,
+     "cancel": 0
+    },
+    {
+     "key": "골드키위 2kg",
+     "name": "고당도 골드키위 2kg",
+     "price": 12900,
+     "gen": 2,
+     "ad": 0,
+     "cancel": 0
+    },
+    {
+     "key": "미니밤호박 3kg",
+     "name": "제주 미니 밤호박 3kg",
+     "price": 13900,
+     "gen": 4,
+     "ad": 0,
+     "cancel": 1
+    },
+    {
+     "key": "황금향 5kg",
+     "name": "제주 황금향 5kg",
+     "price": 22900,
+     "gen": 2,
+     "ad": 0,
+     "cancel": 0
+    },
+    {
+     "key": "황금향 10kg",
+     "name": "제주 황금향 10kg",
+     "price": 38900,
+     "gen": 2,
+     "ad": 0,
+     "cancel": 0
+    }
+   ]
   }
+ }
 }
