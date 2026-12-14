@@ -768,6 +768,7 @@
 
   let serverDays = {};            // date -> day
   let serverCosts = {};           // date와 무관한 품목 원가표
+  let serverCostHistory = [];     // 날짜 구간별 원가 이력
   let serverUpdatedAt = null;
   let serverSource = "none";      // "server" | "none"
 
@@ -893,7 +894,29 @@
     else localStorage.removeItem(BASE_PREFIX + dateStr);
   }
 
-  function loadCost(key) {
+  function serverCostForDate(key, date) {
+    if (date && Array.isArray(serverCostHistory)) {
+      for (let i = serverCostHistory.length - 1; i >= 0; i--) {
+        const rule = serverCostHistory[i];
+        if (!rule || !rule.costs || !Object.prototype.hasOwnProperty.call(rule.costs, key)) continue;
+        if (rule.from && date < rule.from) continue;
+        if (rule.to && date > rule.to) continue;
+        return num(rule.costs[key]);
+      }
+    }
+    return null;
+  }
+
+  function loadCost(key, date) {
+    if (date) {
+      const dateRaw = localStorage.getItem("cost_" + date + "_" + key);
+      if (dateRaw !== null && dateRaw !== "") {
+        const dn = Number(dateRaw);
+        if (Number.isFinite(dn)) return dn;
+      }
+    }
+    const hist = serverCostForDate(key, date);
+    if (hist !== null) return hist;
     const raw = localStorage.getItem("cost_" + key);
     if (raw !== null && raw !== "") {
       const n = Number(raw);
@@ -904,9 +927,10 @@
     return null;
   }
 
-  function saveCost(key, val) {
-    if (val === null || val === "") localStorage.removeItem("cost_" + key);
-    else localStorage.setItem("cost_" + key, String(Number(val)));
+  function saveCost(key, val, date) {
+    const storageKey = date ? ("cost_" + date + "_" + key) : ("cost_" + key);
+    if (val === null || val === "") localStorage.removeItem(storageKey);
+    else localStorage.setItem(storageKey, String(Number(val)));
   }
 
   async function fetchServerData() {
@@ -930,6 +954,7 @@
 
     serverDays = map;
     serverCosts = (json && json.costs && typeof json.costs === "object") ? json.costs : {};
+    serverCostHistory = Array.isArray(json && json.costHistory) ? json.costHistory : [];
     serverUpdatedAt = (json && (json.updatedAt || json.generated_at)) || null;
     serverSource = "server";
   }
@@ -969,7 +994,7 @@
     const items = day && Array.isArray(day.items) ? day.items : [];
 
     items.forEach((item) => {
-      const cost = loadCost(item.key);
+      const cost = loadCost(item.key, day && day.date);
       const qty = num(item.qty);
       const price = num(item.price);
 
@@ -1099,7 +1124,7 @@
     }
 
     day.items.forEach((item, idx) => {
-      const cost = loadCost(item.key);
+      const cost = loadCost(item.key, currentDate);
       const price = num(item.price);
       const qty = num(item.qty);
       const cancelQty = num(item.cancel);
@@ -1162,12 +1187,12 @@
         inp.addEventListener("input", () => {
           const role = inp.dataset.role;
           if (role === "cost") {
-            saveCost(item.key, inp.value.trim() === "" ? null : Number(inp.value));
+            saveCost(item.key, inp.value.trim() === "" ? null : Number(inp.value), currentDate);
           } else {
             day.items[idx][role] = Math.max(0, Number(inp.value) || 0);
             saveDay(currentDate, day);
           }
-          const c = loadCost(item.key);
+          const c = loadCost(item.key, currentDate);
           const p = num(day.items[idx].price);
           const g = num(day.items[idx].qty);
           const a = num(day.items[idx].cancel);
@@ -1417,7 +1442,7 @@
       const price = Math.max(0, Number(document.getElementById("mPrice").value) || 0);
       const costRaw = document.getElementById("mCost").value.trim();
       const key = name;
-      if (costRaw !== "") saveCost(key, Number(costRaw));
+      if (costRaw !== "") saveCost(key, Number(costRaw), currentDate);
       const day = currentDay() || ensureDay(currentDate);
       if (!day.items.some((it) => it.key === key)) {
         day.items.push({ key, name, price, qty: 0, cancel: 0 });
